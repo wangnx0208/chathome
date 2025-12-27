@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>聊天室</title>
+    <link rel="stylesheet" href="css/chat.css">
+</head>
+<body>
+    <div class="chat-container">
+        <div class="sidebar">
+            <div class="user-info">
+                <span id="current-user"></span>
+                <button onclick="deleteAccount()" class="btn-delete">注销</button>
+                <button onclick="logout()" class="btn-logout">退出</button>
+            </div>
+            
+            <div class="sidebar-section">
+                <div class="sidebar-title">
+                    我的群聊
+                    <button onclick="showCreateGroup()">创建</button>
+                </div>
+                <div id="group-list" class="chat-list"></div>
+            </div>
+            
+            <div class="sidebar-section">
+                <div class="sidebar-title">
+                    在线用户
+                    <button onclick="refreshOnlineUsers()">刷新</button>
+                </div>
+                <div class="list-tip">点击开始私聊</div>
+                <div id="user-list" class="chat-list"></div>
+            </div>
+            
+            <div id="admin-panel" style="display:none;">
+            </div>
+        </div>
+
+        <div class="chat-area">
+            <div class="chat-header">
+                <h2 id="chat-title">请选择聊天对象</h2>
+                <div class="header-btns" id="header-btns" style="display:none;">
+                    <button onclick="showGroupMembers()" class="btn-small">成员</button>
+                    <button onclick="showAddMember()" class="btn-small">添加</button>
+                    <button onclick="leaveCurrentGroup()" class="btn-small btn-danger">退群</button>
+                    <button onclick="deleteCurrentGroup()" class="btn-small btn-danger" id="btn-delete-group" style="display:none;">删除群</button>
+                </div>
+                <span id="chat-status">连接中...</span>
+            </div>
+            
+            <div id="chat-box" class="chat-box">
+                <div class="welcome-tip" id="welcome-tip">
+                    <h3>欢迎使用聊天室</h3>
+                    <p>请从左侧选择群聊或用户开始聊天</p>
+                </div>
+            </div>
+            
+            <div class="chat-input disabled" id="chat-input-area">
+                <input type="file" id="file-input" class="file-input" onchange="sendFile()">
+                <div class="input-row">
+                    <input type="text" id="msg-input" placeholder="请先选择聊天对象" class="msg-input" disabled>
+                    <button onclick="document.getElementById('file-input').click()" class="btn-file">文件</button>
+                    <button onclick="sendMessage()" class="btn-send">发送</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 创建群弹窗 -->
+    <div class="modal" id="create-group-modal">
+        <div class="modal-content">
+            <h3>创建群聊</h3>
+            <input type="text" id="group-name-input" placeholder="请输入群名称">
+            <div class="modal-btns">
+                <button class="btn-cancel" onclick="hideModal('create-group-modal')">取消</button>
+                <button class="btn-confirm" onclick="createGroup()">创建</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 群成员弹窗 -->
+    <div class="modal" id="members-modal">
+        <div class="modal-content">
+            <h3>群成员</h3>
+            <div id="members-list" class="members-list"></div>
+            <div class="modal-btns">
+                <button class="btn-cancel" onclick="hideModal('members-modal')">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 添加成员弹窗 -->
+    <div class="modal" id="add-member-modal">
+        <div class="modal-content">
+            <h3>添加成员</h3>
+            <input type="number" id="add-member-id" placeholder="请输入用户ID">
+            <div class="modal-btns">
+                <button class="btn-cancel" onclick="hideModal('add-member-modal')">取消</button>
+                <button class="btn-confirm" onclick="addMember()">添加</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/chat.js"></script>
+</body>
+</html>
